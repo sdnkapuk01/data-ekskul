@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Data Ekstrakurikuler - SD Negeri Kapuk 01</title>
+  <meta name="description" content="Sistem Pendataan dan Rekapitulasi Kegiatan Ekstrakurikuler SD Negeri Kapuk 01">
+
+  <!-- Favicon Logo Sekolah (Pastikan file logo-sdnkapuk01.png berada di folder root yang sama dengan index.html) -->
+  <link rel="icon" type="image/png" href="logo-sdnkapuk01.png">
+  <link rel="shortcut icon" type="image/png" href="logo-sdnkapuk01.png">
+  <link rel="apple-touch-icon" href="logo-sdnkapuk01.png">
+
+  <!-- Tailwind CSS untuk tampilan layar muat awal -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Frame penuh layar menyatu tanpa bingkai */
+    #gas-frame {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Indikator Muat Awal Sebelum Iframe GAS Selesai Dibuka -->
+  <div id="loader-screen" class="fixed inset-0 z-20 flex flex-col items-center justify-center bg-slate-50 transition-opacity duration-500">
+    <div class="w-16 h-16 mb-4 rounded-2xl bg-white border border-slate-200 p-1.5 shadow-sm flex items-center justify-center">
+      <img 
+        src="logo-sdnkapuk01.png" 
+        alt="Logo SD Negeri Kapuk 01" 
+        class="w-full h-full object-contain"
+        onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/15GIdBj1TLGum-FOulqeEAq8-3QtqXY3k';"
+      >
+    </div>
+    <div class="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mb-3"></div>
+    <h1 class="text-sm font-bold text-slate-800">Data Ekstrakurikuler</h1>
+    <p class="text-xs font-medium text-slate-500 mt-0.5">SD Negeri Kapuk 01</p>
+  </div>
+
+  <!-- Iframe Google Apps Script Web App -->
+  <iframe 
+    id="gas-frame"
+    src="https://script.google.com/macros/s/AKfycbycOcaEL6zqMWuuB3QvPUqGbvr_255Owfw_i8Ri7NNue9ARW-Tb1QW9TjeajjuMRcsX/exec"
+    title="Aplikasi Data Ekstrakurikuler - SD Negeri Kapuk 01"
+    allow="clipboard-read; clipboard-write"
+    onload="hideLoader()"
+  ></iframe>
+
+  <script>
+    // Sembunyikan layar muat begitu aplikasi GAS selesai dirender di dalam iframe
+    function hideLoader() {
+      const loader = document.getElementById('loader-screen');
+      if (loader) {
+        loader.style.opacity = '0';
+        setTimeout(() => {
+          loader.style.display = 'none';
+        }, 450);
+      }
+    }
+
+    // Pengaman: otomatis sembunyikan loader setelah 5 detik jika event onload tertunda
+    setTimeout(hideLoader, 5000);
+  </script>
+</body>
+</html>
