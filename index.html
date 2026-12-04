@@ -82,6 +82,14 @@
       }
     }
 
+    // Menerima perubahan judul halaman dari dalam iframe GAS agar nama file PDF
+    // otomatis diawali nama ekstrakurikuler saat disimpan sebagai PDF
+    window.addEventListener('message', function(event) {
+      if (event && event.data && event.data.type === 'SET_DOCUMENT_TITLE' && event.data.title) {
+        document.title = event.data.title;
+      }
+    });
+
     // Pengaman: otomatis sembunyikan loader setelah 5 detik jika event onload tertunda
     setTimeout(hideLoader, 5000);
   </script>
